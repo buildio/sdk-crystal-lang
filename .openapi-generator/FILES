@@ -3,11 +3,17 @@
 README.md
 git_push.sh
 shard.yml
+spec/api/apps_api_spec.cr
+spec/models/add_pipeline_app_request_spec.cr
+spec/models/connect_app_github_request_spec.cr
+spec/models/create_pipeline_request_spec.cr
+spec/models/enable_app_github_auto_deploy_request_spec.cr
 spec/spec_helper.cr
 src/build-client.cr
 src/build-client/api/addon_attachments_api.cr
 src/build-client/api/addon_services_api.cr
 src/build-client/api/addons_api.cr
+src/build-client/api/apps_api.cr
 src/build-client/api/buildpacks_api.cr
 src/build-client/api/collaborators_api.cr
 src/build-client/api/default_api.cr
@@ -18,6 +24,7 @@ src/build-client/api/pipelines_api.cr
 src/build-client/api_client.cr
 src/build-client/api_error.cr
 src/build-client/configuration.cr
+src/build-client/models/add_pipeline_app_request.cr
 src/build-client/models/addon.cr
 src/build-client/models/addon_app.cr
 src/build-client/models/addon_attachment.cr
@@ -47,6 +54,7 @@ src/build-client/models/buildpack_installation_buildpack.cr
 src/build-client/models/collaborator.cr
 src/build-client/models/collaborator_app.cr
 src/build-client/models/collaborator_user.cr
+src/build-client/models/connect_app_github_request.cr
 src/build-client/models/create_addon_attachment_request.cr
 src/build-client/models/create_addon_request.cr
 src/build-client/models/create_app_request.cr
@@ -56,6 +64,7 @@ src/build-client/models/create_namespace_request.cr
 src/build-client/models/create_pipeline_promotion_request.cr
 src/build-client/models/create_pipeline_promotion_request_source.cr
 src/build-client/models/create_pipeline_promotion_request_targets_inner.cr
+src/build-client/models/create_pipeline_request.cr
 src/build-client/models/deployment.cr
 src/build-client/models/deployment_build.cr
 src/build-client/models/domain.cr
@@ -67,6 +76,7 @@ src/build-client/models/dyno_exec_response.cr
 src/build-client/models/dyno_run_request.cr
 src/build-client/models/dyno_run_response.cr
 src/build-client/models/dyno_run_ticket_response.cr
+src/build-client/models/enable_app_github_auto_deploy_request.cr
 src/build-client/models/error_response.cr
 src/build-client/models/exec_output.cr
 src/build-client/models/formation_batch_update_request.cr

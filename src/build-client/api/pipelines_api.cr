@@ -17,6 +17,142 @@ module Build
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
+    # add an app to a pipeline
+    # Puts an existing app of the same team in the pipeline at the given stage.
+    # @param pipeline_id_or_name [String] Pipeline ID or Name
+    # @param add_pipeline_app_request [AddPipelineAppRequest] 
+    # @return [App]
+    def add_pipeline_app(pipeline_id_or_name : String, add_pipeline_app_request : AddPipelineAppRequest)
+      data, _status_code, _headers = add_pipeline_app_with_http_info(pipeline_id_or_name, add_pipeline_app_request)
+      data
+    end
+
+    # add an app to a pipeline
+    # Puts an existing app of the same team in the pipeline at the given stage.
+    # @param pipeline_id_or_name [String] Pipeline ID or Name
+    # @param add_pipeline_app_request [AddPipelineAppRequest] 
+    # @return [Array<(App, Integer, Hash)>] App data, response status code and response headers
+    def add_pipeline_app_with_http_info(pipeline_id_or_name : String, add_pipeline_app_request : AddPipelineAppRequest)
+      if @api_client.config.debugging
+        Log.debug {"Calling API: PipelinesApi.add_pipeline_app ..."}
+      end
+      # verify the required parameter "pipeline_id_or_name" is set
+      if @api_client.config.client_side_validation && pipeline_id_or_name.nil?
+        raise ArgumentError.new("Missing the required parameter 'pipeline_id_or_name' when calling PipelinesApi.add_pipeline_app")
+      end
+      # verify the required parameter "add_pipeline_app_request" is set
+      if @api_client.config.client_side_validation && add_pipeline_app_request.nil?
+        raise ArgumentError.new("Missing the required parameter 'add_pipeline_app_request' when calling PipelinesApi.add_pipeline_app")
+      end
+      # resource path
+      local_var_path = "/api/v1/pipelines/{pipeline_id_or_name}/apps".sub("{" + "pipeline_id_or_name" + "}", URI.encode_path(pipeline_id_or_name.to_s))
+
+      # cookie parameters
+      cookie_params = Hash(String, String).new
+
+      # query parameters
+      query_params = Hash(String, String).new
+
+      # header parameters
+      header_params = Hash(String, String).new
+      # HTTP header "Accept" (if needed)
+      header_params["Accept"] = @api_client.select_header_accept(["application/json"])
+      # HTTP header "Content-Type"
+      header_params["Content-Type"] = @api_client.select_header_content_type(["application/json"])
+
+      # form parameters
+      form_params = Hash(Symbol, (String | ::File)).new
+
+      # http body (model)
+      post_body = add_pipeline_app_request.to_json
+
+      # return_type
+      return_type = "App"
+
+      # auth_names
+      auth_names = ["bearer"]
+
+      data, status_code, headers = @api_client.call_api(:POST,
+                                                        local_var_path,
+                                                        :"PipelinesApi.add_pipeline_app",
+                                                        return_type,
+                                                        post_body,
+                                                        auth_names,
+                                                        header_params,
+                                                        query_params,
+                                                        cookie_params,
+                                                        form_params)
+      if @api_client.config.debugging
+        Log.debug {"API called: PipelinesApi#add_pipeline_app\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"}
+      end
+      return App.from_json(data), status_code, headers
+    end
+
+    # create pipeline
+    # Creates a pipeline in the given team.
+    # @param create_pipeline_request [CreatePipelineRequest] 
+    # @return [Pipeline]
+    def create_pipeline(create_pipeline_request : CreatePipelineRequest)
+      data, _status_code, _headers = create_pipeline_with_http_info(create_pipeline_request)
+      data
+    end
+
+    # create pipeline
+    # Creates a pipeline in the given team.
+    # @param create_pipeline_request [CreatePipelineRequest] 
+    # @return [Array<(Pipeline, Integer, Hash)>] Pipeline data, response status code and response headers
+    def create_pipeline_with_http_info(create_pipeline_request : CreatePipelineRequest)
+      if @api_client.config.debugging
+        Log.debug {"Calling API: PipelinesApi.create_pipeline ..."}
+      end
+      # verify the required parameter "create_pipeline_request" is set
+      if @api_client.config.client_side_validation && create_pipeline_request.nil?
+        raise ArgumentError.new("Missing the required parameter 'create_pipeline_request' when calling PipelinesApi.create_pipeline")
+      end
+      # resource path
+      local_var_path = "/api/v1/pipelines"
+
+      # cookie parameters
+      cookie_params = Hash(String, String).new
+
+      # query parameters
+      query_params = Hash(String, String).new
+
+      # header parameters
+      header_params = Hash(String, String).new
+      # HTTP header "Accept" (if needed)
+      header_params["Accept"] = @api_client.select_header_accept(["application/json"])
+      # HTTP header "Content-Type"
+      header_params["Content-Type"] = @api_client.select_header_content_type(["application/json"])
+
+      # form parameters
+      form_params = Hash(Symbol, (String | ::File)).new
+
+      # http body (model)
+      post_body = create_pipeline_request.to_json
+
+      # return_type
+      return_type = "Pipeline"
+
+      # auth_names
+      auth_names = ["bearer"]
+
+      data, status_code, headers = @api_client.call_api(:POST,
+                                                        local_var_path,
+                                                        :"PipelinesApi.create_pipeline",
+                                                        return_type,
+                                                        post_body,
+                                                        auth_names,
+                                                        header_params,
+                                                        query_params,
+                                                        cookie_params,
+                                                        form_params)
+      if @api_client.config.debugging
+        Log.debug {"API called: PipelinesApi#create_pipeline\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"}
+      end
+      return Pipeline.from_json(data), status_code, headers
+    end
+
     # get a specific pipeline
     # Retrieves details for a specific pipeline
     # @param pipeline_id_or_name [String] Pipeline ID or Name
