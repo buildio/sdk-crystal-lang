@@ -479,5 +479,82 @@ module Build
       end
       return AddonWithAttachments.from_json(data), status_code, headers
     end
+
+    # change addon plan
+    # Change the plan of a provisioned addon in place. The addon ID, attachments and config vars stay; it is never deprovisioned.
+    # @param app_id_or_name [String] App ID or name
+    # @param addon_id_or_name [String] Addon ID or name
+    # @param update_addon_request [UpdateAddonRequest] 
+    # @return [Addon]
+    def update_addon(app_id_or_name : String, addon_id_or_name : String, update_addon_request : UpdateAddonRequest)
+      data, _status_code, _headers = update_addon_with_http_info(app_id_or_name, addon_id_or_name, update_addon_request)
+      data
+    end
+
+    # change addon plan
+    # Change the plan of a provisioned addon in place. The addon ID, attachments and config vars stay; it is never deprovisioned.
+    # @param app_id_or_name [String] App ID or name
+    # @param addon_id_or_name [String] Addon ID or name
+    # @param update_addon_request [UpdateAddonRequest] 
+    # @return [Array<(Addon, Integer, Hash)>] Addon data, response status code and response headers
+    def update_addon_with_http_info(app_id_or_name : String, addon_id_or_name : String, update_addon_request : UpdateAddonRequest)
+      if @api_client.config.debugging
+        Log.debug {"Calling API: AddonsApi.update_addon ..."}
+      end
+      # verify the required parameter "app_id_or_name" is set
+      if @api_client.config.client_side_validation && app_id_or_name.nil?
+        raise ArgumentError.new("Missing the required parameter 'app_id_or_name' when calling AddonsApi.update_addon")
+      end
+      # verify the required parameter "addon_id_or_name" is set
+      if @api_client.config.client_side_validation && addon_id_or_name.nil?
+        raise ArgumentError.new("Missing the required parameter 'addon_id_or_name' when calling AddonsApi.update_addon")
+      end
+      # verify the required parameter "update_addon_request" is set
+      if @api_client.config.client_side_validation && update_addon_request.nil?
+        raise ArgumentError.new("Missing the required parameter 'update_addon_request' when calling AddonsApi.update_addon")
+      end
+      # resource path
+      local_var_path = "/api/v1/apps/{app_id_or_name}/addons/{addon_id_or_name}".sub("{" + "app_id_or_name" + "}", URI.encode_path(app_id_or_name.to_s)).sub("{" + "addon_id_or_name" + "}", URI.encode_path(addon_id_or_name.to_s))
+
+      # cookie parameters
+      cookie_params = Hash(String, String).new
+
+      # query parameters
+      query_params = Hash(String, String).new
+
+      # header parameters
+      header_params = Hash(String, String).new
+      # HTTP header "Accept" (if needed)
+      header_params["Accept"] = @api_client.select_header_accept(["application/json"])
+      # HTTP header "Content-Type"
+      header_params["Content-Type"] = @api_client.select_header_content_type(["application/json"])
+
+      # form parameters
+      form_params = Hash(Symbol, (String | ::File)).new
+
+      # http body (model)
+      post_body = update_addon_request.to_json
+
+      # return_type
+      return_type = "Addon"
+
+      # auth_names
+      auth_names = ["bearer", "oauth2"]
+
+      data, status_code, headers = @api_client.call_api(:PATCH,
+                                                        local_var_path,
+                                                        :"AddonsApi.update_addon",
+                                                        return_type,
+                                                        post_body,
+                                                        auth_names,
+                                                        header_params,
+                                                        query_params,
+                                                        cookie_params,
+                                                        form_params)
+      if @api_client.config.debugging
+        Log.debug {"API called: AddonsApi#update_addon\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"}
+      end
+      return Addon.from_json(data), status_code, headers
+    end
   end
 end

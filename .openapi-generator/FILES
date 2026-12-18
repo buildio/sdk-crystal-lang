@@ -3,11 +3,7 @@
 README.md
 git_push.sh
 shard.yml
-spec/api/apps_api_spec.cr
-spec/models/add_pipeline_app_request_spec.cr
-spec/models/connect_app_github_request_spec.cr
-spec/models/create_pipeline_request_spec.cr
-spec/models/enable_app_github_auto_deploy_request_spec.cr
+spec/models/update_addon_request_spec.cr
 spec/spec_helper.cr
 src/build-client.cr
 src/build-client/api/addon_attachments_api.cr
@@ -107,6 +103,7 @@ src/build-client/models/promotion_target_promotion.cr
 src/build-client/models/team.cr
 src/build-client/models/transfer_addon_billing_request.cr
 src/build-client/models/transfer_addon_billing_request_billing_entity.cr
+src/build-client/models/update_addon_request.cr
 src/build-client/models/update_app_request.cr
 src/build-client/models/update_buildpacks_request.cr
 src/build-client/models/update_buildpacks_request_updates_inner.cr
